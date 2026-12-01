@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* ───────────────────────── NEXORA design tokens ───────────────────────── */
+@theme {
+  /* Navy scale — the brand's primary colour */
+  --color-navy-50: #eef2f9;
+  --color-navy-100: #d9e1f0;
+  --color-navy-200: #b3c2df;
+  --color-navy-300: #8299c6;
+  --color-navy-400: #5470a8;
+  --color-navy-500: #36538c;
+  --color-navy-600: #233f73;
+  --color-navy-700: #18305d;
+  --color-navy-800: #0f2247;
+  --color-navy-900: #0a1833;
+  --color-navy-950: #050d1e;
+
+  /* Silver scale — subtle metallic accents */
+  --color-silver-50: #f7f8fa;
+  --color-silver-100: #eff1f5;
+  --color-silver-200: #e2e6ed;
+  --color-silver-300: #cbd2dc;
+  --color-silver-400: #aab4c3;
+  --color-silver-500: #8893a5;
+  --color-silver-600: #6a7487;
+
+  --color-ink: #0a1833;
+  --color-muted: #5b6577;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    @apply bg-navy-800 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-navy-500;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility container-luxe {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+}
+
+/* Brushed-silver gradient text, used on italic display accents */
+@utility text-silver {
+  background-image: linear-gradient(
+    100deg,
+    #9aa5b6 0%,
+    #f3f5f8 22%,
+    #b7c0cd 40%,
+    #ffffff 55%,
+    #a3adbd 75%,
+    #e8ecf1 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+/* Navy gradient text for use on light backgrounds */
+@utility text-navy-gradient {
+  background-image: linear-gradient(110deg, #0a1833 0%, #36538c 55%, #0f2247 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline silver border used on cards */
+@utility hairline {
+  border: 1px solid color-mix(in oklab, var(--color-silver-300) 70%, transparent);
+}
+
+/* Faint engineering grid used on dark sections */
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(10 24 51 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 24 51 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle film grain, keeps large navy areas from looking flat */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
