@@ -28,7 +28,7 @@ export default function ServicesPage() {
         eyebrow="Our Services"
         title={
           <>
-            Industry readiness, <span className="text-silver italic">end to end.</span>
+            Industry readiness, <span className="text-silver">end to end.</span>
           </>
         }
         intro="From finding a genuine opportunity to completing it with confidence — six services that work together to make students industry-ready."
@@ -126,7 +126,7 @@ export default function ServicesPage() {
             eyebrow="At a Glance"
             title={
               <>
-                Who each service <span className="italic text-navy-gradient">serves.</span>
+                Who each service <span className="text-navy-gradient">serves.</span>
               </>
             }
           />

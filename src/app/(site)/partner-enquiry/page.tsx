@@ -17,7 +17,7 @@ export default function PartnerEnquiryPage() {
         eyebrow="Industry Collaboration"
         title={
           <>
-            Partner with <span className="text-silver italic">NEXORA.</span>
+            Partner with <span className="text-silver">NEXORA.</span>
           </>
         }
         intro="Tell us about your organisation and the interns you're looking for — we'll take it from there."

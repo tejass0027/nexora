@@ -9,11 +9,13 @@ import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { audienceLinks, ctaLinks, primaryNav, site } from "@/lib/site";
 
+/** Floating glass navigation bar. Stays dark so it reads over any section. */
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [audienceOpen, setAudienceOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -38,9 +40,7 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const solid = scrolled && !mobileOpen;
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const audienceActive = audienceLinks.some((l) => isActive(l.href));
 
   const openAudience = () => {
@@ -51,145 +51,138 @@ export function Navbar() {
     closeTimer.current = setTimeout(() => setAudienceOpen(false), 140);
   };
 
+  const links = [...primaryNav, { label: "Contact", href: "/contact" }];
+
   return (
     <>
-    <header
-      className={clsx(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-luxe",
-        solid
-          ? "border-b border-silver-200/80 bg-white/95 shadow-[0_8px_30px_-18px_rgb(10_24_51/0.35)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
-      )}
-    >
-      <nav
-        aria-label="Main"
-        className={clsx(
-          "container-luxe relative z-50 flex items-center justify-between transition-all duration-500 ease-luxe",
-          solid ? "h-[4.25rem]" : "h-20 lg:h-24",
-        )}
-      >
-        <Logo tone={solid ? "dark" : "light"} />
-
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-1 xl:flex">
-          {primaryNav.map((link) => (
-            <li key={link.href}>
-              <NavItem href={link.href} active={isActive(link.href)} solid={solid}>
-                {link.label}
-              </NavItem>
-            </li>
-          ))}
-          <li
-            className="relative"
-            onMouseEnter={openAudience}
-            onMouseLeave={scheduleCloseAudience}
-          >
-            <button
-              type="button"
-              aria-expanded={audienceOpen}
-              aria-haspopup="true"
-              onClick={() => setAudienceOpen((v) => !v)}
-              className={clsx(
-                "relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300",
-                linkColor(solid, audienceActive),
-              )}
-            >
-              Who We Serve
-              <ChevronDown
-                className={clsx(
-                  "size-4 transition-transform duration-300",
-                  audienceOpen && "rotate-180",
-                )}
-                aria-hidden="true"
-              />
-            </button>
-            <AnimatePresence>
-              {audienceOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute left-1/2 top-full w-[22rem] -translate-x-1/2 pt-3"
-                >
-                  <div className="overflow-hidden rounded-2xl border border-silver-200 bg-white p-2 shadow-[0_30px_60px_-20px_rgb(10_24_51/0.35)]">
-                    {audienceLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        className="group flex items-start justify-between gap-4 rounded-xl p-4 transition-colors hover:bg-silver-50"
-                      >
-                        <span>
-                          <span className="block text-sm font-bold text-navy-900">
-                            {link.label}
-                          </span>
-                          <span className="mt-1 block text-[0.8rem] leading-snug text-muted">
-                            {link.description}
-                          </span>
-                        </span>
-                        <ArrowUpRight
-                          className="mt-0.5 size-4 shrink-0 text-silver-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy-700"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </li>
-          <li>
-            <NavItem href="/contact" active={isActive("/contact")} solid={solid}>
-              Contact
-            </NavItem>
-          </li>
-        </ul>
-
-        <div className="hidden items-center gap-3 xl:flex">
-          <Link
-            href={ctaLinks.partner.href}
-            className={clsx(
-              "rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300",
-              solid ? "text-navy-800 hover:text-navy-500" : "text-silver-200 hover:text-white",
-            )}
-          >
-            For Industry
-          </Link>
-          <Link
-            href={ctaLinks.register.href}
-            className={clsx(
-              "group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-all duration-300 ease-luxe",
-              solid
-                ? "bg-navy-900 text-white hover:bg-navy-800"
-                : "bg-white text-navy-900 hover:bg-silver-100",
-            )}
-          >
-            Register Now
-            <ArrowUpRight
-              className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+        <nav
+          aria-label="Main"
           className={clsx(
-            "relative z-50 grid size-11 place-items-center rounded-full border transition-colors xl:hidden",
-            solid ? "border-silver-300 text-navy-900" : "border-white/20 text-white",
+            "relative z-50 mx-auto flex max-w-7xl items-center justify-between rounded-full py-2 pl-3 pr-2 transition-all duration-500 ease-luxe sm:pl-4",
+            scrolled || mobileOpen
+              ? "border border-white/10 bg-abyss/75 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.8)] backdrop-blur-2xl"
+              : "border border-white/[0.06] bg-white/[0.03] backdrop-blur-md",
           )}
         >
-          {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </nav>
-    </header>
+          <Logo tone="light" />
 
-      {/* Mobile menu — kept outside <header> so its backdrop-filter can't clip it */}
+          {/* Desktop links */}
+          <ul className="hidden items-center xl:flex" onMouseLeave={() => setHovered(null)}>
+            {links.slice(0, 4).map((link) => (
+              <li key={link.href}>
+                <NavItem
+                  href={link.href}
+                  active={isActive(link.href)}
+                  hovered={hovered === link.href}
+                  onHover={() => setHovered(link.href)}
+                >
+                  {link.label}
+                </NavItem>
+              </li>
+            ))}
+            <li className="relative" onMouseEnter={openAudience} onMouseLeave={scheduleCloseAudience}>
+              <button
+                type="button"
+                aria-expanded={audienceOpen}
+                aria-haspopup="true"
+                onClick={() => setAudienceOpen((v) => !v)}
+                onMouseEnter={() => setHovered("audience")}
+                className={clsx(
+                  "relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
+                  audienceActive ? "text-white" : "text-silver-300 hover:text-white",
+                )}
+              >
+                {hovered === "audience" && <HoverPill />}
+                <span className="relative">Who We Serve</span>
+                <ChevronDown
+                  className={clsx("relative size-4 transition-transform duration-300", audienceOpen && "rotate-180")}
+                  aria-hidden="true"
+                />
+              </button>
+              <AnimatePresence>
+                {audienceOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-1/2 top-full w-[22rem] -translate-x-1/2 pt-4"
+                  >
+                    <div className="overflow-hidden rounded-3xl border border-white/10 bg-abyss/90 p-2 shadow-[0_30px_70px_-20px_rgb(0_0_0/0.9)] backdrop-blur-2xl">
+                      {audienceLinks.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          className="group flex items-start justify-between gap-4 rounded-2xl p-4 transition-colors hover:bg-white/[0.06]"
+                        >
+                          <span>
+                            <span className="block text-sm font-semibold text-white">{link.label}</span>
+                            <span className="mt-1 block text-[0.8rem] leading-snug text-silver-400">
+                              {link.description}
+                            </span>
+                          </span>
+                          <ArrowUpRight
+                            className="mt-0.5 size-4 shrink-0 text-silver-500 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-azure-300"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+            <li>
+              <NavItem
+                href="/contact"
+                active={isActive("/contact")}
+                hovered={hovered === "/contact"}
+                onHover={() => setHovered("/contact")}
+              >
+                Contact
+              </NavItem>
+            </li>
+          </ul>
+
+          <div className="hidden items-center gap-2 xl:flex">
+            <Link
+              href={ctaLinks.partner.href}
+              className="rounded-full px-4 py-2 text-sm font-medium text-silver-300 transition-colors hover:text-white"
+            >
+              For Industry
+            </Link>
+            <Link
+              href={ctaLinks.register.href}
+              className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-azure-500 to-azure-600 px-5 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgb(52_120_224/0.9)] transition-all duration-300 hover:shadow-[0_12px_36px_-8px_rgb(52_120_224/1)]"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              />
+              <span className="relative">Register Now</span>
+              <ArrowUpRight
+                className="relative size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:bg-white/10 xl:hidden"
+          >
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </nav>
+      </header>
+
+      {/* Mobile menu — outside <header> so its backdrop-filter can't clip it */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -198,9 +191,12 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-navy-950 xl:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-abyss xl:hidden"
           >
-            <div className="bg-grid-dark absolute inset-0 opacity-60" aria-hidden="true" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute -right-32 -top-32 size-[28rem] rounded-full bg-azure-600/30 blur-3xl" />
+              <div className="bg-grid-dark absolute inset-0 opacity-50" />
+            </div>
             <motion.div
               initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -219,12 +215,12 @@ export function Navbar() {
                       <Link
                         href={link.href}
                         className={clsx(
-                          "flex items-center justify-between border-b border-white/10 py-4 font-display text-3xl transition-colors",
+                          "flex items-center justify-between border-b border-white/10 py-4 font-display text-2xl transition-colors",
                           isActive(link.href) ? "text-white" : "text-silver-300 hover:text-white",
                         )}
                       >
                         {link.label}
-                        <ArrowUpRight className="size-5 text-silver-500" aria-hidden="true" />
+                        <ArrowUpRight className="size-5 text-azure-400" aria-hidden="true" />
                       </Link>
                     </motion.li>
                   ),
@@ -233,13 +229,13 @@ export function Navbar() {
               <div className="mt-10 grid gap-3 sm:grid-cols-2">
                 <Link
                   href={ctaLinks.register.href}
-                  className="inline-flex h-13 items-center justify-center rounded-full bg-white font-semibold text-navy-900"
+                  className="inline-flex h-13 items-center justify-center rounded-full bg-gradient-to-r from-azure-500 to-azure-600 font-semibold text-white"
                 >
                   {ctaLinks.register.label}
                 </Link>
                 <Link
                   href={ctaLinks.partner.href}
-                  className="inline-flex h-13 items-center justify-center rounded-full border border-white/25 font-semibold text-white"
+                  className="inline-flex h-13 items-center justify-center rounded-full border border-white/20 font-semibold text-white"
                 >
                   {ctaLinks.partner.label}
                 </Link>
@@ -260,40 +256,48 @@ export function Navbar() {
   );
 }
 
-function linkColor(solid: boolean, active: boolean) {
-  if (solid) return active ? "text-navy-900" : "text-navy-700/80 hover:text-navy-900";
-  return active ? "text-white" : "text-silver-300 hover:text-white";
+function HoverPill() {
+  return (
+    <motion.span
+      layoutId="nav-hover"
+      aria-hidden="true"
+      className="absolute inset-0 rounded-full bg-white/[0.08]"
+      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+    />
+  );
 }
 
 function NavItem({
   href,
   active,
-  solid,
+  hovered,
+  onHover,
   children,
 }: {
   href: string;
   active: boolean;
-  solid: boolean;
+  hovered: boolean;
+  onHover: () => void;
   children: React.ReactNode;
 }) {
   return (
     <Link
       href={href}
+      onMouseEnter={onHover}
       aria-current={active ? "page" : undefined}
       className={clsx(
-        "relative inline-flex whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300",
-        linkColor(solid, active),
+        "relative inline-flex whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
+        active ? "text-white" : "text-silver-300 hover:text-white",
       )}
     >
-      {children}
-      <span
-        aria-hidden="true"
-        className={clsx(
-          "absolute inset-x-4 -bottom-0.5 h-px origin-left transition-transform duration-500 ease-luxe",
-          solid ? "bg-navy-900" : "bg-silver-300",
-          active ? "scale-x-100" : "scale-x-0",
-        )}
-      />
+      {hovered && <HoverPill />}
+      <span className="relative">{children}</span>
+      {active && (
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-azure-400 shadow-[0_0_10px_2px_rgb(91_155_240/0.8)]"
+        />
+      )}
     </Link>
   );
 }

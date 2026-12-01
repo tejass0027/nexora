@@ -31,13 +31,13 @@ export default function StudentsPage() {
         eyebrow="For Students"
         title={
           <>
-            Your first step into <span className="text-silver italic">real industry.</span>
+            Your first step into <span className="text-silver">real industry.</span>
           </>
         }
         intro="Skip the fake providers and certificate-only programmes. NEXORA connects you with genuine internships, prepares you before you start and stays with you until you finish."
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button href={ctaLinks.register.href} variant="silver" size="lg" arrow>
+          <Button href={ctaLinks.register.href} variant="glow" size="lg" arrow>
             {ctaLinks.register.label}
           </Button>
           <Button href="/internships" variant="outline-light" size="lg">
@@ -53,7 +53,7 @@ export default function StudentsPage() {
             eyebrow="Why Students Choose NEXORA"
             title={
               <>
-                An internship that&apos;s <span className="italic text-navy-gradient">worth your time.</span>
+                An internship that&apos;s <span className="text-navy-gradient">worth your time.</span>
               </>
             }
             intro="Everything is designed around one goal: helping you gain practical knowledge, industrial exposure and become industry-ready."
@@ -70,8 +70,8 @@ export default function StudentsPage() {
               eyebrow="Who Can Apply"
               title={
                 <>
-                  Built for <span className="italic text-navy-gradient">engineering</span> and{" "}
-                  <span className="italic text-navy-gradient">diploma</span> students.
+                  Built for <span className="text-navy-gradient">engineering</span> and{" "}
+                  <span className="text-navy-gradient">diploma</span> students.
                 </>
               }
               intro="If you're studying engineering or a diploma programme and want real-world experience, NEXORA is for you."
@@ -114,7 +114,7 @@ export default function StudentsPage() {
               eyebrow="Stay Safe"
               title={
                 <>
-                  How to spot a <span className="text-silver italic">fake internship.</span>
+                  How to spot a <span className="text-silver">fake internship.</span>
                 </>
               }
               intro="Many students lose time and money to providers that offer nothing but a certificate. Watch for these warning signs."
@@ -157,7 +157,7 @@ export default function StudentsPage() {
               eyebrow="Your Journey"
               title={
                 <>
-                  Four steps to your <span className="italic text-navy-gradient">internship.</span>
+                  Four steps to your <span className="text-navy-gradient">internship.</span>
                 </>
               }
             />
@@ -179,7 +179,7 @@ export default function StudentsPage() {
               eyebrow="What You Walk Away With"
               title={
                 <>
-                  More than a certificate — <span className="italic text-navy-gradient">real readiness.</span>
+                  More than a certificate — <span className="text-navy-gradient">real readiness.</span>
                 </>
               }
             />
@@ -202,7 +202,7 @@ export default function StudentsPage() {
       <CtaBand
         title={
           <>
-            Start your <span className="text-silver italic">internship journey.</span>
+            Start your <span className="text-silver">internship journey.</span>
           </>
         }
         intro="Register in a few minutes. Our team will review your details and identify opportunities that genuinely fit you."

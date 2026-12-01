@@ -50,7 +50,7 @@ export default function ContactPage() {
         eyebrow="Contact Us"
         title={
           <>
-            Let&apos;s start a <span className="text-silver italic">conversation.</span>
+            Let&apos;s start a <span className="text-silver">conversation.</span>
           </>
         }
         intro="Questions about internships, college collaborations or industry partnerships — we're here to help."

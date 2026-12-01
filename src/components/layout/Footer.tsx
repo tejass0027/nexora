@@ -20,16 +20,16 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="grain relative overflow-hidden bg-navy-950 text-silver-300">
+    <footer className="grain relative overflow-hidden border-t border-white/[0.06] bg-abyss text-silver-300">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-navy-600/25 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-azure-600/20 blur-3xl"
       />
       <div className="container-luxe relative pt-20 pb-10">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo tone="light" />
-            <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-white">
+            <p className="mt-6 max-w-sm font-display text-2xl font-semibold leading-snug tracking-tight text-white">
               {site.tagline}
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-silver-400">
@@ -41,7 +41,7 @@ export function Footer() {
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-5">
             {columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-silver-500">
+                <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-azure-300">
                   {col.title}
                 </h3>
                 <ul className="mt-5 space-y-3">
@@ -61,7 +61,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-silver-500">
+            <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-azure-300">
               Reach Us
             </h3>
             <ul className="mt-5 space-y-4 text-sm">
@@ -102,7 +102,7 @@ export function Footer() {
         {/* Oversized wordmark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none mt-20 select-none text-center font-display text-[18vw] leading-none tracking-tight text-transparent [-webkit-text-stroke:1px_rgb(170_180_195/0.18)] lg:text-[13rem]"
+          className="pointer-events-none mt-20 select-none text-center font-display text-[18vw] leading-none tracking-tight text-transparent [-webkit-text-stroke:1px_rgb(91_155_240/0.22)] lg:text-[13rem]"
         >
           NEXORA
         </div>

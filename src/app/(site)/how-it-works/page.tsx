@@ -25,7 +25,7 @@ export default function HowItWorksPage() {
         title={
           <>
             A clear path from registration to{" "}
-            <span className="text-silver italic">readiness.</span>
+            <span className="text-silver">readiness.</span>
           </>
         }
         intro="Six guided steps take every student from sign-up to a monitored, meaningful internship — with NEXORA alongside them the whole way."
@@ -53,7 +53,7 @@ export default function HowItWorksPage() {
                 eyebrow="The Student Journey"
                 title={
                   <>
-                    Six steps. <span className="italic text-navy-gradient">Fully guided.</span>
+                    Six steps. <span className="text-navy-gradient">Fully guided.</span>
                   </>
                 }
                 intro="At every stage you know what to do — and what we're doing for you."
@@ -82,7 +82,7 @@ export default function HowItWorksPage() {
             title={
               <>
                 How colleges and industries{" "}
-                <span className="text-silver italic">work with us.</span>
+                <span className="text-silver">work with us.</span>
               </>
             }
           />
@@ -100,7 +100,7 @@ export default function HowItWorksPage() {
               eyebrow="FAQ"
               title={
                 <>
-                  Questions, <span className="italic text-navy-gradient">answered.</span>
+                  Questions, <span className="text-navy-gradient">answered.</span>
                 </>
               }
               intro={

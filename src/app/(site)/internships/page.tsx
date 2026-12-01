@@ -21,7 +21,7 @@ export default function InternshipsPage() {
         eyebrow="Internship Opportunities"
         title={
           <>
-            Genuine roles. <span className="text-silver italic">Real exposure.</span>
+            Genuine roles. <span className="text-silver">Real exposure.</span>
           </>
         }
         intro="Explore the internship areas we match students for across manufacturing and technology. Filter by sector and branch to find what fits you."
@@ -59,7 +59,7 @@ export default function InternshipsPage() {
       <CtaBand
         title={
           <>
-            Don&apos;t see your exact role? <span className="text-silver italic">Register anyway.</span>
+            Don&apos;t see your exact role? <span className="text-silver">Register anyway.</span>
           </>
         }
         intro="Tell us about your branch, skills and interests. We'll keep your profile in mind as new opportunities and partners come in."

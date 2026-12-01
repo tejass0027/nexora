@@ -83,7 +83,7 @@ export function PartnerJourneys() {
               ))}
             </ol>
             <div className="mt-10">
-              <Button href={cta.href} variant="silver" arrow>
+              <Button href={cta.href} variant="glow" arrow>
                 {cta.label}
               </Button>
             </div>

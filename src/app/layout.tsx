@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Manrope } from "next/font/google";
+import { Manrope, Sora } from "next/font/google";
 import { site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -10,11 +10,10 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -58,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${sora.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

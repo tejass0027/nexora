@@ -22,7 +22,7 @@ export function FeatureGrid({
             "group relative overflow-hidden rounded-3xl p-8 transition-all duration-500 ease-luxe hover:-translate-y-1",
             dark
               ? "border border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.07]"
-              : "border border-silver-200 bg-white hover:border-navy-900/15 hover:shadow-[0_30px_60px_-35px_rgb(10_24_51/0.45)]",
+              : "border border-silver-200 bg-white hover:border-azure-500/30 hover:shadow-[0_30px_70px_-35px_rgb(52_120_224/0.55)]",
           )}
         >
           <span
@@ -30,7 +30,7 @@ export function FeatureGrid({
               "grid size-12 place-items-center rounded-2xl transition-colors duration-500",
               dark
                 ? "border border-white/15 bg-white/[0.06]"
-                : "border border-silver-200 bg-silver-50 group-hover:border-navy-900 group-hover:bg-navy-900",
+                : "border border-silver-200 bg-silver-50 group-hover:border-transparent group-hover:bg-gradient-to-br group-hover:from-azure-400 group-hover:to-azure-700 group-hover:shadow-[0_12px_30px_-10px_rgb(52_120_224/0.8)]",
             )}
           >
             <Icon

@@ -17,7 +17,7 @@ export default function RegisterPage() {
         eyebrow="Student Registration"
         title={
           <>
-            Begin your <span className="text-silver italic">internship journey.</span>
+            Begin your <span className="text-silver">internship journey.</span>
           </>
         }
         intro="Share your details and our team will identify opportunities that genuinely fit you. It takes about three minutes."

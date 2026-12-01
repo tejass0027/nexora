@@ -14,18 +14,20 @@ export function Eyebrow({
   return (
     <span
       className={clsx(
-        "inline-flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.32em]",
-        tone === "light" ? "text-silver-300" : "text-navy-500",
+        "inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.22em]",
+        tone === "light"
+          ? "border border-white/10 bg-white/[0.05] text-azure-200 backdrop-blur"
+          : "border border-navy-900/10 bg-navy-50 text-navy-700",
         className,
       )}
     >
       <span
         aria-hidden="true"
         className={clsx(
-          "h-px w-8",
+          "size-1.5 rounded-full",
           tone === "light"
-            ? "bg-gradient-to-r from-transparent to-silver-300"
-            : "bg-gradient-to-r from-transparent to-navy-500",
+            ? "bg-azure-400 shadow-[0_0_10px_2px_rgb(91_155_240/0.8)]"
+            : "bg-azure-500",
         )}
       />
       {children}

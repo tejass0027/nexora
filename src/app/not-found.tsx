@@ -31,7 +31,7 @@ export default function NotFound() {
           404
         </p>
         <h1 className="mt-4 font-display text-4xl sm:text-6xl">
-          This page took a <span className="text-silver italic">different route.</span>
+          This page took a <span className="text-silver">different route.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-silver-300">
           The page you&apos;re looking for doesn&apos;t exist or has moved. These might help instead:

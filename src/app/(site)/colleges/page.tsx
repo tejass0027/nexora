@@ -25,13 +25,13 @@ export default function CollegesPage() {
         eyebrow="For Colleges & Institutions"
         title={
           <>
-            A trusted industry pathway for <span className="text-silver italic">your students.</span>
+            A trusted industry pathway for <span className="text-silver">your students.</span>
           </>
         }
         intro="Collaborate with NEXORA to give your students genuine, structured and monitored internship opportunities — and strengthen your institution's connection with industry."
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button href={ctaLinks.contact.href} variant="silver" size="lg" arrow>
+          <Button href={ctaLinks.contact.href} variant="glow" size="lg" arrow>
             Collaborate with us
           </Button>
           <Button href="/how-it-works" variant="outline-light" size="lg">
@@ -47,8 +47,8 @@ export default function CollegesPage() {
             eyebrow="Why Institutions Partner With Us"
             title={
               <>
-                Bridge the gap between <span className="italic text-navy-gradient">curriculum</span> and{" "}
-                <span className="italic text-navy-gradient">career.</span>
+                Bridge the gap between <span className="text-navy-gradient">curriculum</span> and{" "}
+                <span className="text-navy-gradient">career.</span>
               </>
             }
             intro="Classroom learning is the foundation. NEXORA helps your students build on it with real industrial experience."
@@ -65,7 +65,7 @@ export default function CollegesPage() {
             eyebrow="A Shared Responsibility"
             title={
               <>
-                How a collaboration <span className="italic text-navy-gradient">works.</span>
+                How a collaboration <span className="text-navy-gradient">works.</span>
               </>
             }
           />
@@ -110,7 +110,7 @@ export default function CollegesPage() {
             eyebrow="Getting Started"
             title={
               <>
-                From first conversation to <span className="italic text-navy-gradient">first internship.</span>
+                From first conversation to <span className="text-navy-gradient">first internship.</span>
               </>
             }
           />
@@ -144,7 +144,7 @@ export default function CollegesPage() {
       <CtaBand
         title={
           <>
-            Let&apos;s build your students&apos; <span className="text-silver italic">industry pathway.</span>
+            Let&apos;s build your students&apos; <span className="text-silver">industry pathway.</span>
           </>
         }
         intro="Tell us about your institution and we'll set up a conversation about how NEXORA can support your students."

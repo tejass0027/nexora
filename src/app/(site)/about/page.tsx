@@ -21,7 +21,7 @@ export default function AboutPage() {
         eyebrow="About NEXORA"
         title={
           <>
-            Built to bridge <span className="text-silver italic">education</span> and
+            Built to bridge <span className="text-silver">education</span> and
             industry.
           </>
         }
@@ -37,7 +37,7 @@ export default function AboutPage() {
               title={
                 <>
                   Real experience should be{" "}
-                  <span className="italic text-navy-gradient">within reach</span> of every
+                  <span className="text-navy-gradient">within reach</span> of every
                   student.
                 </>
               }
@@ -128,7 +128,7 @@ export default function AboutPage() {
             eyebrow="What We Do"
             title={
               <>
-                One bridge, <span className="text-silver italic">three sides.</span>
+                One bridge, <span className="text-silver">three sides.</span>
               </>
             }
             intro="NEXORA sits at the centre — connecting students who need real experience, colleges that want trusted pathways and industries looking for prepared talent."
@@ -148,7 +148,7 @@ export default function AboutPage() {
               title={
                 <>
                   The problem we&apos;re{" "}
-                  <span className="italic text-navy-gradient">here to solve.</span>
+                  <span className="text-navy-gradient">here to solve.</span>
                 </>
               }
               intro="Many engineering students struggle to find genuine internships. Some end up choosing fake internship providers or programmes that offer only certificates without meaningful practical exposure."
@@ -177,7 +177,7 @@ export default function AboutPage() {
             eyebrow="What We Stand For"
             title={
               <>
-                Principles we <span className="italic text-navy-gradient">won&apos;t compromise.</span>
+                Principles we <span className="text-navy-gradient">won&apos;t compromise.</span>
               </>
             }
           />

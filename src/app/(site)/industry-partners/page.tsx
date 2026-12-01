@@ -25,13 +25,13 @@ export default function IndustryPartnersPage() {
         eyebrow="For Industry"
         title={
           <>
-            Meet prepared, <span className="text-silver italic">motivated interns.</span>
+            Meet prepared, <span className="text-silver">motivated interns.</span>
           </>
         }
         intro="Manufacturing industries and technology companies partner with NEXORA to host interns who arrive oriented, matched to the role and supported throughout."
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button href={ctaLinks.partner.href} variant="silver" size="lg" arrow>
+          <Button href={ctaLinks.partner.href} variant="glow" size="lg" arrow>
             Send an industry enquiry
           </Button>
           <Button href={ctaLinks.contact.href} variant="outline-light" size="lg">
@@ -47,7 +47,7 @@ export default function IndustryPartnersPage() {
             eyebrow="Why Partner With NEXORA"
             title={
               <>
-                Interns who are <span className="italic text-navy-gradient">ready to contribute.</span>
+                Interns who are <span className="text-navy-gradient">ready to contribute.</span>
               </>
             }
             intro="We do the groundwork — guiding, matching and monitoring — so your team can focus on giving students meaningful work."
@@ -65,7 +65,7 @@ export default function IndustryPartnersPage() {
             eyebrow="Industries We Work With"
             title={
               <>
-                From the shop floor to the <span className="text-silver italic">server room.</span>
+                From the shop floor to the <span className="text-silver">server room.</span>
               </>
             }
           />
@@ -100,7 +100,7 @@ export default function IndustryPartnersPage() {
             eyebrow="Partnership Process"
             title={
               <>
-                Simple to start. <span className="italic text-navy-gradient">Supported throughout.</span>
+                Simple to start. <span className="text-navy-gradient">Supported throughout.</span>
               </>
             }
           />
@@ -122,7 +122,7 @@ export default function IndustryPartnersPage() {
                   Founding Partners
                 </span>
                 <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight text-navy-950 sm:text-5xl">
-                  Be among the first to <span className="italic text-navy-gradient">shape NEXORA.</span>
+                  Be among the first to <span className="text-navy-gradient">shape NEXORA.</span>
                 </h2>
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
                   We&apos;re building our network of industry partners now. Early partners help define how
@@ -142,7 +142,7 @@ export default function IndustryPartnersPage() {
       <CtaBand
         title={
           <>
-            Let&apos;s shape the next generation of <span className="text-silver italic">engineers.</span>
+            Let&apos;s shape the next generation of <span className="text-silver">engineers.</span>
           </>
         }
         intro="Share your requirements and our team will get back to you to discuss a collaboration."
