@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { ctaLinks } from "@/lib/site";
+import { ctaLinks, type NavLink } from "@/lib/site";
 
 export function CtaBand({
   title = (
@@ -9,9 +9,13 @@ export function CtaBand({
     </>
   ),
   intro = "Register today and let NEXORA connect you with a genuine internship that builds real skills — or partner with us to meet the next generation of engineers.",
+  primary = ctaLinks.register,
+  secondary = ctaLinks.partner,
 }: {
   title?: React.ReactNode;
   intro?: string;
+  primary?: NavLink;
+  secondary?: NavLink | null;
 }) {
   return (
     <section className="bg-white px-4 py-16 sm:px-6 sm:py-24">
@@ -27,12 +31,14 @@ export function CtaBand({
             {intro}
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href={ctaLinks.register.href} variant="silver" size="lg" arrow>
-              {ctaLinks.register.label}
+            <Button href={primary.href} variant="silver" size="lg" arrow>
+              {primary.label}
             </Button>
-            <Button href={ctaLinks.partner.href} variant="outline-light" size="lg">
-              {ctaLinks.partner.label}
-            </Button>
+            {secondary && (
+              <Button href={secondary.href} variant="outline-light" size="lg">
+                {secondary.label}
+              </Button>
+            )}
           </div>
         </div>
       </Reveal>

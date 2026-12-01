@@ -44,7 +44,7 @@ src/
 | --- | --- | --- |
 | 1 | Foundation, design system, navigation, footer, Home page | ✅ Done |
 | 2 | About Us, Our Services, How It Works | ✅ Done |
-| 3 | For Students, For Colleges, Industry Partners, Internship Opportunities | ⏳ |
+| 3 | For Students, For Colleges, Industry Partners, Internship Opportunities | ✅ Done |
 | 4 | Contact Us, Student Registration form, Industry Enquiry form | ⏳ |
 | 5 | Database, form APIs, password-protected admin page | ⏳ |
 | 6 | Polish, SEO, hosting and deployment | ⏳ |
