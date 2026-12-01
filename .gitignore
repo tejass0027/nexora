@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local Claude preview config
 /.claude/
+
+# local form submissions (dev storage until the database is added)
+/.data/
