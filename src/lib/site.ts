@@ -4,7 +4,6 @@ export const site = {
   tagline: "Bridging Students with Industry.",
   description:
     "NEXORA Skilltech connects engineering and diploma students with genuine, industry-oriented internships — with mentorship before you start and progress monitoring throughout.",
-  url: "https://nexoraskilltech.com",
   year: 2026,
   contact: {
     email: "nexoraskilltech2027@gmail.com",

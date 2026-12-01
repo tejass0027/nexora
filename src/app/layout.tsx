@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { site } from "@/lib/site";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -18,7 +19,8 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(getSiteUrl()),
+  applicationName: site.name,
   title: {
     default: `${site.name} — ${site.tagline}`,
     template: `%s · ${site.name}`,
@@ -31,7 +33,10 @@ export const metadata: Metadata = {
     "industry internships",
     "skill development",
     "NEXORA Skilltech",
+    "internships for engineering students",
+    "industrial training",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
@@ -39,6 +44,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.tagline}`,
+    description: site.description,
+  },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
