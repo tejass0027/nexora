@@ -45,3 +45,6 @@ next-env.d.ts
 
 # local form submissions (dev storage until the database is added)
 /.data/
+
+# example env file is safe to commit
+!.env.example

@@ -1,17 +1,9 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { appendFile, mkdir } from "node:fs/promises";
-import path from "node:path";
+import { getDb, schema } from "@/db";
 import type { ContactMessage, IndustryEnquiry, StudentRegistration } from "@/lib/forms/schemas";
 
-/**
- * Temporary storage for form submissions.
- *
- * Phase 4 writes each submission as one JSON line in `.data/<kind>.jsonl`
- * (git-ignored) so the forms work end to end locally. Phase 5 replaces the
- * body of `save()` with a real database insert — the forms and actions don't
- * need to change.
- */
+/** Saves validated form submissions to the database. */
 
 type SubmissionMap = {
   student: StudentRegistration;
@@ -26,20 +18,35 @@ const prefixes: Record<SubmissionKind, string> = {
   contact: "MSG",
 };
 
-/** Short, human-friendly reference such as NX-STU-7K3Q9P. */
+/** Short, human-friendly reference such as NX-STU-7K3Q9P (no 0/O/1/I). */
 function createReference(kind: SubmissionKind) {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const code = Array.from(randomBytes(6), (b) => alphabet[b % alphabet.length]).join("");
   return `NX-${prefixes[kind]}-${code}`;
 }
 
-export async function save<K extends SubmissionKind>(kind: K, data: SubmissionMap[K]) {
-  const reference = createReference(kind);
-  const record = { reference, kind, createdAt: new Date().toISOString(), ...data };
+function withoutConsent<T extends { consent: unknown }>(data: T): Omit<T, "consent"> {
+  const copy: Partial<T> = { ...data };
+  delete copy.consent;
+  return copy as Omit<T, "consent">;
+}
 
-  const dir = path.join(process.cwd(), ".data");
-  await mkdir(dir, { recursive: true });
-  await appendFile(path.join(dir, `${kind}.jsonl`), JSON.stringify(record) + "\n", "utf8");
+export async function save<K extends SubmissionKind>(kind: K, data: SubmissionMap[K]) {
+  const db = await getDb();
+  const reference = createReference(kind);
+  const now = new Date();
+
+  // The schema only accepts submissions where consent was given, so we
+  // record when it was given rather than the checkbox value itself.
+  if (kind === "student") {
+    const rest = withoutConsent(data as StudentRegistration);
+    await db.insert(schema.studentRegistrations).values({ ...rest, reference, consentAt: now });
+  } else if (kind === "industry") {
+    const rest = withoutConsent(data as IndustryEnquiry);
+    await db.insert(schema.industryEnquiries).values({ ...rest, reference, consentAt: now });
+  } else {
+    await db.insert(schema.contactMessages).values({ ...(data as ContactMessage), reference });
+  }
 
   return { reference };
 }

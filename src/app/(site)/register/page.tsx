@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
 import { FormPageLayout } from "@/components/forms/FormPageLayout";
-import {
-  StudentRegistrationForm,
-  StudentRegistrationFormWithParams,
-} from "@/components/forms/StudentRegistrationForm";
+import { StudentRegistrationForm } from "@/components/forms/StudentRegistrationForm";
 
 export const metadata: Metadata = {
   title: "Student Registration",
@@ -40,10 +36,7 @@ export default function RegisterPage() {
           </>
         }
       >
-        {/* The fallback is the same form, prerendered without the ?area= prefill. */}
-        <Suspense fallback={<StudentRegistrationForm />}>
-          <StudentRegistrationFormWithParams />
-        </Suspense>
+        <StudentRegistrationForm />
       </FormPageLayout>
     </>
   );

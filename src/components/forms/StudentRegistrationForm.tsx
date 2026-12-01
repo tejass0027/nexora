@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect } from "react";
 import { submitStudentRegistration } from "@/app/actions/forms";
 import { studentRegistrationSchema } from "@/lib/forms/schemas";
 import {
@@ -16,13 +17,20 @@ import {
 import { ChoiceChips, ConsentField, FormSection, SelectField, TextAreaField, TextField } from "./fields";
 import { FormShell } from "./FormShell";
 
-/** Reads ?area=<slug> (from the Internships page) to pre-select an area. */
-export function StudentRegistrationFormWithParams() {
+/**
+ * Reads ?area=<slug> (from the Internships page) and pre-selects that area —
+ * without remounting the form, so nothing the visitor has typed is lost.
+ */
+function AreaPrefill() {
   const area = useSearchParams().get("area") ?? "";
-  return <StudentRegistrationForm defaultArea={areaSlugs.includes(area) ? area : ""} />;
+  useEffect(() => {
+    const select = document.getElementById("areaOfInterest") as HTMLSelectElement | null;
+    if (select && !select.value && areaSlugs.includes(area)) select.value = area;
+  }, [area]);
+  return null;
 }
 
-export function StudentRegistrationForm({ defaultArea = "" }: { defaultArea?: string }) {
+export function StudentRegistrationForm() {
   return (
     <FormShell
       action={submitStudentRegistration}
@@ -39,6 +47,9 @@ export function StudentRegistrationForm({ defaultArea = "" }: { defaultArea?: st
     >
       {({ err, val }) => (
         <>
+          <Suspense fallback={null}>
+            <AreaPrefill />
+          </Suspense>
           <FormSection index="01" title="Personal details" description="So we know who you are and how to reach you.">
             <TextField name="fullName" label="Full name" autoComplete="name" placeholder="e.g. Aarav Kumar" defaultValue={val("fullName")} error={err("fullName")} wide />
             <TextField name="email" label="Email address" type="email" autoComplete="email" placeholder="you@example.com" defaultValue={val("email")} error={err("email")} />
@@ -59,7 +70,7 @@ export function StudentRegistrationForm({ defaultArea = "" }: { defaultArea?: st
               label="Area of interest"
               options={areaOptions}
               placeholder="Open to suggestions"
-              defaultValue={val("areaOfInterest") ?? defaultArea}
+              defaultValue={val("areaOfInterest")}
               error={err("areaOfInterest")}
               optional
               wide
