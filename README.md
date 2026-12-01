@@ -33,6 +33,22 @@ Without `DATABASE_URL`, development uses a built-in embedded PostgreSQL stored i
 | `DATABASE_URL` | PostgreSQL connection string. On Railway use `${{Postgres.DATABASE_URL}}`; locally use the Postgres service's `DATABASE_PUBLIC_URL`. Optional in development. |
 | `ADMIN_PASSWORD` | Password for `/admin`. |
 | `ADMIN_SESSION_SECRET` | Random string (32+ characters) that signs admin sessions. Changing it signs everyone out. |
+| `NEXT_PUBLIC_SITE_URL` | Public address used for the sitemap, canonical links and social previews (e.g. `https://nexoraskilltech.com`). |
+
+## Deployment (Railway)
+
+The live site runs on Railway in the **nexora** project:
+
+- **website** service — built from this repository's `main` branch with Railpack.
+  Every push to `main` deploys automatically.
+  - Start command: `npm run start` · Port: `8080` · Healthcheck: `/`
+  - Pre-deploy: `npm run db:migrate:prod` applies any new migrations before the release goes live
+  - Variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}` (private network), `ADMIN_PASSWORD`,
+    `ADMIN_SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, `PORT=8080`, `NPM_CONFIG_INCLUDE=dev`
+- **Postgres** service — the database.
+
+To use a custom domain: add it under the website service → Settings → Networking,
+create the DNS record Railway shows, then update `NEXT_PUBLIC_SITE_URL` to the new address.
 
 ## Database
 
@@ -98,4 +114,4 @@ drizzle/               SQL migrations
 | 3 | For Students, For Colleges, Industry Partners, Internship Opportunities | ✅ Done |
 | 4 | Contact Us, Student Registration form, Industry Enquiry form | ✅ Done |
 | 5 | PostgreSQL database on Railway, password-protected admin dashboard | ✅ Done |
-| 6 | Polish, SEO, hosting and deployment | ⏳ |
+| 6 | SEO, icons, error pages, security headers, Railway deployment | ✅ Done |
