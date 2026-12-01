@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
@@ -6,7 +8,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /** The preview card shown when the site is shared on WhatsApp, LinkedIn, etc. */
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = await readFile(path.join(process.cwd(), "public", "brand", "nexora-logo.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -25,21 +30,8 @@ export default function OpengraphImage() {
       >
         {/* Brand */}
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <div
-            style={{
-              width: 76,
-              height: 76,
-              borderRadius: 20,
-              border: "2px solid rgba(226,230,237,0.55)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg width="52" height="52" viewBox="0 0 64 64">
-              <path d="M19 45V19l26 26V19" fill="none" stroke="#e2e6ed" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
+          <img src={logoSrc} width={96} height={96} alt="" style={{ borderRadius: 999 }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 34, fontWeight: 800, letterSpacing: 12 }}>NEXORA</div>
             <div style={{ fontSize: 17, letterSpacing: 9, color: "#aab4c3", marginTop: 4 }}>SKILLTECH</div>

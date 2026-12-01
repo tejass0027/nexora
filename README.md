@@ -92,7 +92,7 @@ src/
     layout/ home/ ui/  Website building blocks
     forms/             Form controls, FormShell, the three forms
     admin/             Admin UI pieces
-    Logo.tsx           Brand logo (swap in the official file here)
+    Logo.tsx           Brand logo (badge image in public/brand/nexora-logo.png)
   db/                  Database schema and connection
   lib/
     site.ts            Brand name, contact details, navigation

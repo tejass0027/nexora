@@ -1,41 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
+import logo from "../../public/brand/nexora-logo.png";
 
-/**
- * Temporary NEXORA mark. Replace the <LogoMark /> SVG with the official logo
- * (e.g. <Image src="/logo.svg" ... />) once the file is added to /public.
- */
-function LogoMark({ tone }: { tone: "light" | "dark" }) {
-  const id = `nx-silver-${tone}`;
+/** The official NEXORA badge (white circle). Exported for reuse at other sizes. */
+export function LogoBadge({ size = 44, className }: { size?: number; className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#f4f6f9" />
-          <stop offset="45%" stopColor="#aab4c3" />
-          <stop offset="100%" stopColor="#e2e6ed" />
-        </linearGradient>
-      </defs>
-      <rect
-        x="1"
-        y="1"
-        width="38"
-        height="38"
-        rx="10"
-        fill={tone === "light" ? "rgb(255 255 255 / 0.06)" : "#0a1833"}
-        stroke={`url(#${id})`}
-        strokeWidth="1.2"
-      />
-      {/* Two pillars joined by a bridge — the "N" */}
-      <path
-        d="M12 28V12l16 16V12"
-        fill="none"
-        stroke={`url(#${id})`}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <Image
+      src={logo}
+      alt=""
+      width={size}
+      height={size}
+      priority
+      className={clsx(
+        "shrink-0 rounded-full shadow-[0_0_0_1px_rgb(203_210_220/0.7),0_6px_16px_-8px_rgb(10_24_51/0.5)]",
+        className,
+      )}
+    />
   );
 }
 
@@ -52,7 +33,7 @@ export function Logo({
       aria-label="NEXORA Skilltech — home"
       className={clsx("group inline-flex items-center gap-3", className)}
     >
-      <LogoMark tone={tone} />
+      <LogoBadge className="transition-transform duration-500 ease-luxe group-hover:scale-105" />
       <span className="flex flex-col leading-none">
         <span
           className={clsx(

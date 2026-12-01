@@ -16,7 +16,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
     slogan: site.tagline,
     description: site.description,
     url,
-    logo: `${url}/icon.svg`,
+    logo: `${url}/brand/nexora-logo.png`,
     email: site.contact.email,
     telephone: `+91${site.contact.phone}`,
     areaServed: "IN",
