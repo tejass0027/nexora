@@ -26,7 +26,7 @@ type Props = ComponentProps<typeof Link> & {
 };
 
 export function Button({
-  variant = "primary",
+  variant = "glow",
   size = "md",
   arrow = false,
   className,
@@ -37,7 +37,7 @@ export function Button({
     <Link
       {...props}
       className={clsx(
-        "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold tracking-wide transition-all duration-300 ease-luxe hover:-translate-y-0.5 active:scale-[0.98]",
+        "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full font-semibold tracking-wide transition-all duration-300 ease-luxe hover:-translate-y-0.5 active:scale-[0.98]",
         size === "md" ? "h-11 px-6 text-sm" : "h-13 px-8 text-[0.95rem]",
         variants[variant],
         className,

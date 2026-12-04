@@ -100,7 +100,7 @@ export function StudentRegistrationForm() {
             <ConsentField error={err("consent")} defaultChecked={val("consent") === "on"}>
               I confirm these details are accurate and agree to be contacted by NEXORA Skilltech about
               internship opportunities. Read{" "}
-              <Link href="/how-it-works" className="font-semibold text-navy-800 underline underline-offset-2">
+              <Link href="/how-it-works" className="font-semibold text-silver-200 underline underline-offset-2">
                 how it works
               </Link>
               .

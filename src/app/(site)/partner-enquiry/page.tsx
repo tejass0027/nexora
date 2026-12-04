@@ -13,6 +13,7 @@ export default function PartnerEnquiryPage() {
   return (
     <>
       <PageHero
+        scene="gears"
         crumb="Industry Enquiry"
         eyebrow="Industry Collaboration"
         title={

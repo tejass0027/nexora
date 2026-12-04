@@ -21,6 +21,7 @@ export default function IndustryPartnersPage() {
   return (
     <>
       <PageHero
+        scene="gears"
         crumb="Industry Partners"
         eyebrow="For Industry"
         title={
@@ -41,13 +42,13 @@ export default function IndustryPartnersPage() {
       </PageHero>
 
       {/* Benefits */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-abyss py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="Why Partner With NEXORA"
             title={
               <>
-                Interns who are <span className="text-navy-gradient">ready to contribute.</span>
+                Interns who are <span className="text-silver">ready to contribute.</span>
               </>
             }
             intro="We do the groundwork — guiding, matching and monitoring — so your team can focus on giving students meaningful work."
@@ -94,13 +95,13 @@ export default function IndustryPartnersPage() {
       </section>
 
       {/* Process */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-abyss py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="Partnership Process"
             title={
               <>
-                Simple to start. <span className="text-navy-gradient">Supported throughout.</span>
+                Simple to start. <span className="text-silver">Supported throughout.</span>
               </>
             }
           />
@@ -111,20 +112,20 @@ export default function IndustryPartnersPage() {
       </section>
 
       {/* Founding partners */}
-      <section className="bg-silver-50 py-24 sm:py-28">
+      <section className="bg-navy-950 py-24 sm:py-28">
         <div className="container-luxe">
-          <Reveal className="relative overflow-hidden rounded-[2rem] border border-silver-200 bg-white p-8 sm:p-14 lg:p-20">
-            <div aria-hidden="true" className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_60%_80%_at_100%_0%,black,transparent)]" />
+          <Reveal className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.035] p-8 sm:p-14 lg:p-20">
+            <div aria-hidden="true" className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_60%_80%_at_100%_0%,black,transparent)]" />
             <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
-                <span className="inline-flex items-center gap-2 rounded-full bg-navy-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-navy-700">
+                <span className="inline-flex items-center gap-2 rounded-full bg-azure-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-azure-200">
                   <Sparkles className="size-3.5" aria-hidden="true" />
                   Founding Partners
                 </span>
-                <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight text-navy-950 sm:text-5xl">
-                  Be among the first to <span className="text-navy-gradient">shape NEXORA.</span>
+                <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight text-white sm:text-5xl">
+                  Be among the first to <span className="text-silver">shape NEXORA.</span>
                 </h2>
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-silver-400 sm:text-lg">
                   We&apos;re building our network of industry partners now. Early partners help define how
                   NEXORA prepares students — and get first access to motivated interns.
                 </p>

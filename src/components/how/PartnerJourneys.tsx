@@ -38,7 +38,7 @@ export function PartnerJourneys() {
               onClick={() => setActive(key)}
               className={clsx(
                 "relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300",
-                selected ? "text-navy-900" : "text-silver-300 hover:text-white",
+                selected ? "text-white" : "text-silver-300 hover:text-white",
               )}
             >
               {selected && (

@@ -27,6 +27,7 @@ export default function StudentsPage() {
   return (
     <>
       <PageHero
+        scene="wave"
         crumb="For Students"
         eyebrow="For Students"
         title={
@@ -47,13 +48,13 @@ export default function StudentsPage() {
       </PageHero>
 
       {/* Benefits */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-abyss py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="Why Students Choose NEXORA"
             title={
               <>
-                An internship that&apos;s <span className="text-navy-gradient">worth your time.</span>
+                An internship that&apos;s <span className="text-silver">worth your time.</span>
               </>
             }
             intro="Everything is designed around one goal: helping you gain practical knowledge, industrial exposure and become industry-ready."
@@ -63,15 +64,15 @@ export default function StudentsPage() {
       </section>
 
       {/* Who can apply */}
-      <section className="bg-silver-50 py-24 sm:py-32">
+      <section className="bg-navy-950 py-24 sm:py-32">
         <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="Who Can Apply"
               title={
                 <>
-                  Built for <span className="text-navy-gradient">engineering</span> and{" "}
-                  <span className="text-navy-gradient">diploma</span> students.
+                  Built for <span className="text-silver">engineering</span> and{" "}
+                  <span className="text-silver">diploma</span> students.
                 </>
               }
               intro="If you're studying engineering or a diploma programme and want real-world experience, NEXORA is for you."
@@ -84,18 +85,18 @@ export default function StudentsPage() {
                 className={
                   i === 0
                     ? "grain relative overflow-hidden rounded-3xl bg-navy-950 p-8 text-white sm:p-10"
-                    : "rounded-3xl border border-silver-200 bg-white p-8 sm:p-10"
+                    : "rounded-3xl border border-white/10 bg-white/[0.035] p-8 sm:p-10"
                 }
               >
                 <Icon
-                  className={i === 0 ? "size-8 text-silver-200" : "size-8 text-navy-800"}
+                  className={i === 0 ? "size-8 text-silver-200" : "size-8 text-silver-200"}
                   strokeWidth={1.4}
                   aria-hidden="true"
                 />
-                <h3 className={i === 0 ? "mt-10 font-display text-3xl text-white" : "mt-10 font-display text-3xl text-navy-950"}>
+                <h3 className={i === 0 ? "mt-10 font-display text-3xl text-white" : "mt-10 font-display text-3xl text-white"}>
                   {title}
                 </h3>
-                <p className={i === 0 ? "mt-3 text-sm leading-relaxed text-silver-300" : "mt-3 text-sm leading-relaxed text-muted"}>
+                <p className={i === 0 ? "mt-3 text-sm leading-relaxed text-silver-300" : "mt-3 text-sm leading-relaxed text-silver-400"}>
                   {text}
                 </p>
               </RevealItem>
@@ -150,18 +151,18 @@ export default function StudentsPage() {
       </section>
 
       {/* Journey */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-abyss py-24 sm:py-32">
         <div className="container-luxe">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeading
               eyebrow="Your Journey"
               title={
                 <>
-                  Four steps to your <span className="text-navy-gradient">internship.</span>
+                  Four steps to your <span className="text-silver">internship.</span>
                 </>
               }
             />
-            <Button href="/how-it-works" variant="outline-dark" arrow className="shrink-0 self-start lg:self-auto">
+            <Button href="/how-it-works" variant="outline-light" arrow className="shrink-0 self-start lg:self-auto">
               See the full process
             </Button>
           </div>
@@ -172,23 +173,23 @@ export default function StudentsPage() {
       </section>
 
       {/* Takeaways */}
-      <section className="bg-silver-50 py-24 sm:py-28">
+      <section className="bg-navy-950 py-24 sm:py-28">
         <div className="container-luxe grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <SectionHeading
               eyebrow="What You Walk Away With"
               title={
                 <>
-                  More than a certificate — <span className="text-navy-gradient">real readiness.</span>
+                  More than a certificate — <span className="text-silver">real readiness.</span>
                 </>
               }
             />
           </div>
           <Reveal delay={0.1} className="lg:col-span-6">
-            <ul className="divide-y divide-silver-200 rounded-3xl border border-silver-200 bg-white px-8">
+            <ul className="divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/[0.035] px-8">
               {studentTakeaways.map((t) => (
-                <li key={t} className="flex items-center gap-4 py-5 text-base text-navy-900">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-navy-900">
+                <li key={t} className="flex items-center gap-4 py-5 text-base text-white">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-azure-500">
                     <Check className="size-3.5 text-white" strokeWidth={3} aria-hidden="true" />
                   </span>
                   {t}
