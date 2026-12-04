@@ -69,7 +69,7 @@ export function Navbar() {
 
           {/* Desktop links */}
           <ul className="hidden items-center xl:flex" onMouseLeave={() => setHovered(null)}>
-            {links.slice(0, 4).map((link) => (
+            {[{ label: "Home", href: "/" }, ...links.slice(0, 4)].map((link) => (
               <li key={link.href}>
                 <NavItem
                   href={link.href}
