@@ -180,21 +180,6 @@
   }
 }
 
-/* Glass cards lift and glow on hover (cards converted from the light theme) */
-@layer components {
-  main .rounded-3xl.border-white\/10,
-  main .rounded-2xl.border-white\/10 {
-    transition: transform 0.5s var(--ease-luxe), border-color 0.4s, box-shadow 0.5s, background-color 0.4s;
-  }
-  main .rounded-3xl.border-white\/10:hover,
-  main .rounded-2xl.border-white\/10:hover {
-    transform: translateY(-4px);
-    border-color: rgb(91 155 240 / 0.35);
-    background-color: rgb(255 255 255 / 0.055);
-    box-shadow: 0 30px 70px -35px rgb(52 120 224 / 0.65);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

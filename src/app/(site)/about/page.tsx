@@ -17,7 +17,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        scene="bridge"
         crumb="About Us"
         eyebrow="About NEXORA"
         title={
@@ -30,7 +29,7 @@ export default function AboutPage() {
       />
 
       {/* Who we are */}
-      <section className="bg-abyss py-24 sm:py-32">
+      <section className="bg-white py-24 sm:py-32">
         <div className="container-luxe grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -38,13 +37,13 @@ export default function AboutPage() {
               title={
                 <>
                   Real experience should be{" "}
-                  <span className="text-silver">within reach</span> of every
+                  <span className="text-navy-gradient">within reach</span> of every
                   student.
                 </>
               }
             />
           </div>
-          <Reveal delay={0.1} className="space-y-6 text-base leading-relaxed text-silver-400 sm:text-lg lg:col-span-6 lg:col-start-7 lg:pt-14">
+          <Reveal delay={0.1} className="space-y-6 text-base leading-relaxed text-muted sm:text-lg lg:col-span-6 lg:col-start-7 lg:pt-14">
             <p>
               Engineering and diploma students learn a great deal in the classroom —
               but the step from theory to the shop floor or the tech team is where many
@@ -53,7 +52,7 @@ export default function AboutPage() {
             <p>
               NEXORA Skilltech was created to make that step simpler and more
               trustworthy. We work with industry partners to offer{" "}
-              <strong className="font-semibold text-white">
+              <strong className="font-semibold text-navy-900">
                 genuine, industry-oriented internship opportunities
               </strong>
               , guide students before they begin, and monitor their progress until they
@@ -69,7 +68,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & vision */}
-      <section className="bg-navy-950 py-24 sm:py-28">
+      <section className="bg-silver-50 py-24 sm:py-28">
         <div className="container-luxe">
           <RevealGroup className="grid gap-6 lg:grid-cols-2">
             {missionVision.map(({ icon: Icon, label, text }, i) => (
@@ -78,7 +77,7 @@ export default function AboutPage() {
                 className={
                   i === 0
                     ? "grain relative overflow-hidden rounded-3xl bg-navy-950 p-10 text-white sm:p-14"
-                    : "relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-10 sm:p-14"
+                    : "relative overflow-hidden rounded-3xl border border-silver-200 bg-white p-10 sm:p-14"
                 }
               >
                 {i === 0 && (
@@ -89,16 +88,16 @@ export default function AboutPage() {
                     className={
                       i === 0
                         ? "grid size-14 place-items-center rounded-2xl border border-white/15 bg-white/[0.06]"
-                        : "grid size-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.03]"
+                        : "grid size-14 place-items-center rounded-2xl border border-silver-200 bg-silver-50"
                     }
                   >
-                    <Icon className={i === 0 ? "size-6 text-silver-200" : "size-6 text-silver-200"} strokeWidth={1.6} aria-hidden="true" />
+                    <Icon className={i === 0 ? "size-6 text-silver-200" : "size-6 text-navy-800"} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <p
                     className={
                       i === 0
                         ? "mt-10 text-[0.7rem] font-bold uppercase tracking-[0.3em] text-silver-300"
-                        : "mt-10 text-[0.7rem] font-bold uppercase tracking-[0.3em] text-azure-300"
+                        : "mt-10 text-[0.7rem] font-bold uppercase tracking-[0.3em] text-navy-500"
                     }
                   >
                     {label}
@@ -106,8 +105,8 @@ export default function AboutPage() {
                   <p
                     className={
                       i === 0
-                        ? "mt-4 font-display text-xl font-medium leading-snug text-white sm:text-2xl"
-                        : "mt-4 font-display text-xl font-medium leading-snug text-white sm:text-2xl"
+                        ? "mt-4 font-display text-3xl leading-snug text-white sm:text-[2.1rem]"
+                        : "mt-4 font-display text-3xl leading-snug text-navy-950 sm:text-[2.1rem]"
                     }
                   >
                     {text}
@@ -141,7 +140,7 @@ export default function AboutPage() {
       </section>
 
       {/* The problem */}
-      <section className="bg-abyss py-24 sm:py-32">
+      <section className="bg-white py-24 sm:py-32">
         <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <SectionHeading
@@ -149,7 +148,7 @@ export default function AboutPage() {
               title={
                 <>
                   The problem we&apos;re{" "}
-                  <span className="text-silver">here to solve.</span>
+                  <span className="text-navy-gradient">here to solve.</span>
                 </>
               }
               intro="Many engineering students struggle to find genuine internships. Some end up choosing fake internship providers or programmes that offer only certificates without meaningful practical exposure."
@@ -159,9 +158,9 @@ export default function AboutPage() {
             {problemPoints.map((p) => (
               <RevealItem
                 key={p}
-                className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-[0.95rem] leading-relaxed text-silver-400"
+                className="flex gap-4 rounded-2xl border border-silver-200 bg-silver-50 p-6 text-[0.95rem] leading-relaxed text-muted"
               >
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.035]">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-silver-300 bg-white">
                   <X className="size-3.5 text-silver-500" aria-hidden="true" />
                 </span>
                 {p}
@@ -172,13 +171,13 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="bg-navy-950 py-24 sm:py-32">
+      <section className="bg-silver-50 py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="What We Stand For"
             title={
               <>
-                Principles we <span className="text-silver">won&apos;t compromise.</span>
+                Principles we <span className="text-navy-gradient">won&apos;t compromise.</span>
               </>
             }
           />
@@ -186,14 +185,14 @@ export default function AboutPage() {
             {values.map(({ icon: Icon, title, text }, i) => (
               <RevealItem
                 key={title}
-                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-8 transition-all duration-500 ease-luxe hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgb(10_24_51/0.45)]"
+                className="group relative overflow-hidden rounded-3xl border border-silver-200 bg-white p-8 transition-all duration-500 ease-luxe hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgb(10_24_51/0.45)]"
               >
-                <span className="font-display text-5xl font-semibold leading-none text-transparent [-webkit-text-stroke:1px_rgb(147_189_246/0.45)] transition-colors duration-500 group-hover:text-azure-500/30">
+                <span className="font-display text-6xl leading-none text-silver-200 transition-colors duration-500 group-hover:text-navy-100">
                   0{i + 1}
                 </span>
-                <Icon className="mt-8 size-6 text-azure-200" strokeWidth={1.6} aria-hidden="true" />
-                <h3 className="mt-4 font-display text-2xl text-white">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-silver-400">{text}</p>
+                <Icon className="mt-8 size-6 text-navy-700" strokeWidth={1.6} aria-hidden="true" />
+                <h3 className="mt-4 font-display text-2xl text-navy-950">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -201,17 +200,17 @@ export default function AboutPage() {
       </section>
 
       {/* Who we serve */}
-      <section className="bg-abyss py-20">
+      <section className="bg-white py-20">
         <div className="container-luxe">
           <Reveal className="flex flex-col items-center gap-8 text-center">
-            <p className="text-[0.7rem] font-bold uppercase tracking-[0.3em] text-silver-400">
+            <p className="text-[0.7rem] font-bold uppercase tracking-[0.3em] text-silver-600">
               Who we serve
             </p>
             <ul className="flex flex-wrap justify-center gap-3">
               {audiences.map((a) => (
                 <li
                   key={a}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 font-display text-xl text-white"
+                  className="rounded-full border border-silver-200 bg-silver-50 px-5 py-2.5 font-display text-xl text-navy-900"
                 >
                   {a}
                 </li>

@@ -21,7 +21,6 @@ export default function CollegesPage() {
   return (
     <>
       <PageHero
-        scene="rings"
         crumb="For Colleges"
         eyebrow="For Colleges & Institutions"
         title={
@@ -42,14 +41,14 @@ export default function CollegesPage() {
       </PageHero>
 
       {/* Benefits */}
-      <section className="bg-abyss py-24 sm:py-32">
+      <section className="bg-white py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="Why Institutions Partner With Us"
             title={
               <>
-                Bridge the gap between <span className="text-silver">curriculum</span> and{" "}
-                <span className="text-silver">career.</span>
+                Bridge the gap between <span className="text-navy-gradient">curriculum</span> and{" "}
+                <span className="text-navy-gradient">career.</span>
               </>
             }
             intro="Classroom learning is the foundation. NEXORA helps your students build on it with real industrial experience."
@@ -59,26 +58,26 @@ export default function CollegesPage() {
       </section>
 
       {/* Collaboration exchange */}
-      <section className="bg-navy-950 py-24 sm:py-32">
+      <section className="bg-silver-50 py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             align="center"
             eyebrow="A Shared Responsibility"
             title={
               <>
-                How a collaboration <span className="text-silver">works.</span>
+                How a collaboration <span className="text-navy-gradient">works.</span>
               </>
             }
           />
           <div className="mt-16 grid gap-6 lg:grid-cols-2">
-            <Reveal className="rounded-3xl border border-white/10 bg-white/[0.035] p-8 sm:p-12">
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.3em] text-azure-300">Your institution</p>
-              <h3 className="mt-4 font-display text-3xl text-white">What we ask of you</h3>
+            <Reveal className="rounded-3xl border border-silver-200 bg-white p-8 sm:p-12">
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.3em] text-navy-500">Your institution</p>
+              <h3 className="mt-4 font-display text-3xl text-navy-950">What we ask of you</h3>
               <ul className="mt-8 space-y-5">
                 {collegeExchange.you.map((t) => (
-                  <li key={t} className="flex gap-4 text-[0.95rem] leading-relaxed text-silver-400">
-                    <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-azure-400">
-                      <Check className="size-3 text-white" strokeWidth={3} aria-hidden="true" />
+                  <li key={t} className="flex gap-4 text-[0.95rem] leading-relaxed text-muted">
+                    <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-navy-900">
+                      <Check className="size-3 text-navy-900" strokeWidth={3} aria-hidden="true" />
                     </span>
                     {t}
                   </li>
@@ -93,7 +92,7 @@ export default function CollegesPage() {
                 {collegeExchange.us.map((t) => (
                   <li key={t} className="flex gap-4 text-[0.95rem] leading-relaxed text-silver-200">
                     <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-gradient-to-b from-white to-silver-300">
-                      <Check className="size-3 text-white" strokeWidth={3} aria-hidden="true" />
+                      <Check className="size-3 text-navy-900" strokeWidth={3} aria-hidden="true" />
                     </span>
                     {t}
                   </li>
@@ -105,13 +104,13 @@ export default function CollegesPage() {
       </section>
 
       {/* Steps */}
-      <section className="bg-abyss py-24 sm:py-32">
+      <section className="bg-white py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="Getting Started"
             title={
               <>
-                From first conversation to <span className="text-silver">first internship.</span>
+                From first conversation to <span className="text-navy-gradient">first internship.</span>
               </>
             }
           />
@@ -122,17 +121,17 @@ export default function CollegesPage() {
       </section>
 
       {/* Departments */}
-      <section className="border-t border-white/10 bg-abyss py-20">
+      <section className="border-t border-silver-200 bg-white py-20">
         <div className="container-luxe">
           <Reveal className="flex flex-col items-center gap-8 text-center">
-            <p className="text-[0.7rem] font-bold uppercase tracking-[0.3em] text-silver-400">
+            <p className="text-[0.7rem] font-bold uppercase tracking-[0.3em] text-silver-600">
               Departments we support
             </p>
             <ul className="flex flex-wrap justify-center gap-3">
               {[...branches, "Diploma Programmes"].map((b) => (
                 <li
                   key={b}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 font-display text-xl text-white"
+                  className="rounded-full border border-silver-200 bg-silver-50 px-5 py-2.5 font-display text-xl text-navy-900"
                 >
                   {b}
                 </li>

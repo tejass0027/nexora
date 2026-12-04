@@ -46,7 +46,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        scene="wave"
         crumb="Contact Us"
         eyebrow="Contact Us"
         title={
@@ -57,8 +56,8 @@ export default function ContactPage() {
         intro="Questions about internships, college collaborations or industry partnerships — we're here to help."
       />
 
-      <section className="relative isolate overflow-hidden bg-abyss pb-24 pt-4 sm:pb-32">
-        <div aria-hidden="true" className="pointer-events-none absolute right-[-10%] top-1/4 -z-10 size-[40rem] rounded-full bg-azure-700/20 blur-[140px]" />
+      <section className="relative bg-silver-50 pb-24 sm:pb-32">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-24 bg-navy-950" />
         <div className="container-luxe relative">
           {/* Channels */}
           <RevealGroup className="grid gap-4 md:grid-cols-3">
@@ -67,20 +66,20 @@ export default function ContactPage() {
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.035] p-7 shadow-[0_30px_60px_-45px_rgb(10_24_51/0.5)] transition-all duration-500 ease-luxe hover:-translate-y-1 hover:border-white/20"
+                  className="group flex h-full flex-col rounded-3xl border border-silver-200 bg-white p-7 shadow-[0_30px_60px_-45px_rgb(10_24_51/0.5)] transition-all duration-500 ease-luxe hover:-translate-y-1 hover:border-navy-900/20"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-azure-400 to-azure-700 shadow-[0_10px_30px_-10px_rgb(52_120_224/0.8)]">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-navy-950">
                       <Icon className="size-5 text-silver-200" strokeWidth={1.6} aria-hidden="true" />
                     </span>
                     <ArrowUpRight
-                      className="size-5 text-silver-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      className="size-5 text-silver-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy-900"
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-8 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-silver-400">{label}</p>
-                  <p className="mt-2 break-all font-display text-2xl leading-tight text-white">{value}</p>
-                  <p className="mt-1 text-sm text-silver-400">{note}</p>
+                  <p className="mt-8 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-silver-600">{label}</p>
+                  <p className="mt-2 break-all font-display text-2xl leading-tight text-navy-950">{value}</p>
+                  <p className="mt-1 text-sm text-muted">{note}</p>
                 </a>
               </RevealItem>
             ))}
@@ -88,9 +87,9 @@ export default function ContactPage() {
 
           <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Form */}
-            <Reveal className="glass rounded-[2rem] p-6 shadow-[0_40px_100px_-50px_rgb(52_120_224/0.6)] sm:p-10 lg:col-span-8 lg:p-12">
-              <h2 className="font-display text-4xl leading-tight text-white">Send us a message</h2>
-              <p className="mt-2 text-sm text-silver-400">We read every message and reply as soon as we can.</p>
+            <Reveal className="rounded-[2rem] border border-silver-200 bg-white p-6 shadow-[0_40px_80px_-50px_rgb(10_24_51/0.5)] sm:p-10 lg:col-span-8 lg:p-12">
+              <h2 className="font-display text-4xl leading-tight text-navy-950">Send us a message</h2>
+              <p className="mt-2 text-sm text-muted">We read every message and reply as soon as we can.</p>
               <div className="mt-10">
                 <ContactForm />
               </div>
@@ -104,23 +103,23 @@ export default function ContactPage() {
                     href={href}
                     className={
                       i === 0
-                        ? "grain group relative flex flex-col overflow-hidden rounded-3xl border border-azure-400/25 bg-gradient-to-br from-navy-800 to-abyss p-8 text-white transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_70px_-30px_rgb(52_120_224/0.7)]"
-                        : "group flex flex-col rounded-3xl border border-white/10 bg-white/[0.035] p-8"
+                        ? "grain group relative flex flex-col overflow-hidden rounded-3xl bg-navy-950 p-8 text-white"
+                        : "group flex flex-col rounded-3xl border border-silver-200 bg-white p-8"
                     }
                   >
                     <Icon
-                      className={i === 0 ? "size-7 text-silver-200" : "size-7 text-silver-200"}
+                      className={i === 0 ? "size-7 text-silver-200" : "size-7 text-navy-800"}
                       strokeWidth={1.4}
                       aria-hidden="true"
                     />
-                    <p className={i === 0 ? "mt-8 font-display text-2xl" : "mt-8 font-display text-2xl text-white"}>
+                    <p className={i === 0 ? "mt-8 font-display text-2xl" : "mt-8 font-display text-2xl text-navy-950"}>
                       {label}
                     </p>
                     <span
                       className={
                         i === 0
                           ? "mt-4 inline-flex items-center gap-2 text-sm font-semibold text-silver-200 group-hover:text-white"
-                          : "mt-4 inline-flex items-center gap-2 text-sm font-semibold text-silver-200 group-hover:text-white"
+                          : "mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 group-hover:text-navy-950"
                       }
                     >
                       {cta}
@@ -132,11 +131,11 @@ export default function ContactPage() {
                   </Link>
                 </Reveal>
               ))}
-              <Reveal delay={0.3} className="rounded-3xl border border-white/10 bg-white/[0.035] p-8">
-                <p className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-silver-400">Common questions</p>
-                <p className="mt-3 text-sm leading-relaxed text-silver-400">
+              <Reveal delay={0.3} className="rounded-3xl border border-silver-200 bg-white p-8">
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-silver-600">Common questions</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
                   Eligibility, certificates and how matching works are covered on our{" "}
-                  <Link href="/how-it-works" className="font-semibold text-silver-200 underline underline-offset-4">
+                  <Link href="/how-it-works" className="font-semibold text-navy-800 underline underline-offset-4">
                     How It Works
                   </Link>{" "}
                   page.

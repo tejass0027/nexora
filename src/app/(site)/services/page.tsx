@@ -24,7 +24,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        scene="crystals"
         crumb="Our Services"
         eyebrow="Our Services"
         title={
@@ -50,8 +49,8 @@ export default function ServicesPage() {
       </PageHero>
 
       {/* Detailed services */}
-      <section className="bg-abyss py-12 sm:py-20">
-        <div className="container-luxe divide-y divide-white/10">
+      <section className="bg-white py-12 sm:py-20">
+        <div className="container-luxe divide-y divide-silver-200">
           {services.map((s, i) => {
             const Icon = s.icon;
             const flip = i % 2 === 1;
@@ -64,18 +63,18 @@ export default function ServicesPage() {
                 <Reveal className={clsx("lg:col-span-7", flip && "lg:order-2")}>
                   <div className="flex items-center gap-4">
                     <span className="font-display text-2xl text-silver-400">0{i + 1}</span>
-                    <span className="h-px w-12 bg-white/20" aria-hidden="true" />
+                    <span className="h-px w-12 bg-silver-300" aria-hidden="true" />
                   </div>
-                  <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight text-white sm:text-5xl">
+                  <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight text-navy-950 sm:text-5xl">
                     {s.title}
                   </h2>
-                  <p className="mt-6 max-w-2xl text-base leading-relaxed text-silver-400 sm:text-lg">
+                  <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
                     {s.detail}
                   </p>
                   <ul className="mt-8 grid gap-3 sm:grid-cols-1">
                     {s.includes.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-[0.95rem] text-white">
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-azure-500">
+                      <li key={item} className="flex items-start gap-3 text-[0.95rem] text-navy-900">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-navy-900">
                           <Check className="size-3 text-white" strokeWidth={3} aria-hidden="true" />
                         </span>
                         {item}
@@ -100,7 +99,7 @@ export default function ServicesPage() {
                       <p className="mt-auto pt-12 text-[0.7rem] font-bold uppercase tracking-[0.3em] text-silver-400">
                         The outcome
                       </p>
-                      <p className="mt-3 font-display text-2xl font-semibold leading-snug">{s.outcome}</p>
+                      <p className="mt-3 font-display text-3xl leading-snug">{s.outcome}</p>
                       <ul className="mt-6 flex flex-wrap gap-2">
                         {s.benefits.map((b) => (
                           <li
@@ -121,29 +120,29 @@ export default function ServicesPage() {
       </section>
 
       {/* Who benefits matrix */}
-      <section className="bg-navy-950 py-24 sm:py-32">
+      <section className="bg-silver-50 py-24 sm:py-32">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="At a Glance"
             title={
               <>
-                Who each service <span className="text-silver">serves.</span>
+                Who each service <span className="text-navy-gradient">serves.</span>
               </>
             }
           />
-          <Reveal delay={0.1} className="mt-14 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.035]">
+          <Reveal delay={0.1} className="mt-14 overflow-x-auto rounded-3xl border border-silver-200 bg-white">
             <table className="w-full min-w-[36rem] text-left">
               <caption className="sr-only">Which audiences benefit from each NEXORA service</caption>
               <thead>
-                <tr className="border-b border-white/10">
-                  <th scope="col" className="px-6 py-5 text-[0.7rem] font-bold uppercase tracking-[0.24em] text-silver-400 sm:px-8">
+                <tr className="border-b border-silver-200">
+                  <th scope="col" className="px-6 py-5 text-[0.7rem] font-bold uppercase tracking-[0.24em] text-silver-600 sm:px-8">
                     Service
                   </th>
                   {(Object.keys(audienceLabels) as Audience[]).map((a) => (
                     <th
                       key={a}
                       scope="col"
-                      className="px-4 py-5 text-center text-[0.7rem] font-bold uppercase tracking-[0.24em] text-silver-400"
+                      className="px-4 py-5 text-center text-[0.7rem] font-bold uppercase tracking-[0.24em] text-silver-600"
                     >
                       {audienceLabels[a]}
                     </th>
@@ -152,14 +151,14 @@ export default function ServicesPage() {
               </thead>
               <tbody>
                 {services.map((s) => (
-                  <tr key={s.slug} className="border-b border-white/5 last:border-0 transition-colors hover:bg-white/[0.03]">
-                    <th scope="row" className="px-6 py-5 font-display text-xl font-normal text-white sm:px-8">
+                  <tr key={s.slug} className="border-b border-silver-100 last:border-0 transition-colors hover:bg-silver-50">
+                    <th scope="row" className="px-6 py-5 font-display text-xl font-normal text-navy-950 sm:px-8">
                       {s.title}
                     </th>
                     {(Object.keys(audienceLabels) as Audience[]).map((a) => (
                       <td key={a} className="px-4 py-5 text-center">
                         {s.benefits.includes(a) ? (
-                          <span className="mx-auto grid size-7 place-items-center rounded-full bg-azure-500">
+                          <span className="mx-auto grid size-7 place-items-center rounded-full bg-navy-900">
                             <Check className="size-3.5 text-white" strokeWidth={3} aria-label="Yes" />
                           </span>
                         ) : (
