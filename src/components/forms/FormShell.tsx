@@ -105,7 +105,7 @@ export function FormShell({
           <Honeypot />
           {children(fields)}
 
-          <div className="border-t border-silver-200 pt-8">
+          <div className="border-t border-white/10 pt-8">
             <AnimatePresence>
               {(errorCount > 0 || state.status === "error") && (
                 <motion.div
@@ -115,7 +115,7 @@ export function FormShell({
                   exit={{ opacity: 0, height: 0 }}
                   className="overflow-hidden"
                 >
-                  <p className="mb-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                  <p className="mb-6 flex items-start gap-3 rounded-2xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-300">
                     <AlertCircle className="mt-px size-4 shrink-0" aria-hidden="true" />
                     {state.status === "error" && errorCount === 0
                       ? state.message
@@ -126,14 +126,14 @@ export function FormShell({
             </AnimatePresence>
 
             <div className="flex flex-col-reverse items-start justify-between gap-5 sm:flex-row sm:items-center">
-              <p className="flex items-center gap-2 text-xs text-silver-600">
+              <p className="flex items-center gap-2 text-xs text-silver-400">
                 <LockKeyhole className="size-3.5" aria-hidden="true" />
                 Your details are only used to respond to this submission.
               </p>
               <button
                 type="submit"
                 disabled={pending}
-                className="group inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-navy-900 px-8 text-[0.95rem] font-semibold text-white shadow-[0_14px_30px_-14px_rgb(10_24_51/0.8)] transition-all duration-300 ease-luxe hover:bg-navy-800 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80 sm:w-auto"
+                className="group inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-azure-500 px-8 text-[0.95rem] font-semibold text-white shadow-[0_14px_30px_-14px_rgb(10_24_51/0.8)] transition-all duration-300 ease-luxe hover:bg-azure-400 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80 sm:w-auto"
               >
                 {pending ? (
                   <>
@@ -187,18 +187,18 @@ function SuccessPanel({
         initial={{ scale: 0.4, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 }}
-        className="mx-auto grid size-20 place-items-center rounded-full bg-navy-900 shadow-[0_0_0_10px_var(--color-navy-50),0_20px_40px_-15px_rgb(10_24_51/0.7)]"
+        className="mx-auto grid size-20 place-items-center rounded-full bg-azure-500 shadow-[0_0_0_10px_var(--color-navy-50),0_20px_40px_-15px_rgb(10_24_51/0.7)]"
       >
         <Check className="size-9 text-white" strokeWidth={2.5} aria-hidden="true" />
       </motion.span>
-      <h2 className="mt-10 font-display text-4xl leading-tight text-navy-950 sm:text-5xl">{title(name)}</h2>
-      <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-muted">{body}</p>
+      <h2 className="mt-10 font-display text-4xl leading-tight text-white sm:text-5xl">{title(name)}</h2>
+      <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-silver-400">{body}</p>
 
-      <div className="mx-auto mt-8 inline-flex flex-col items-center rounded-2xl border border-silver-200 bg-silver-50 px-8 py-4">
-        <span className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-silver-600">
+      <div className="mx-auto mt-8 inline-flex flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] px-8 py-4">
+        <span className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-silver-400">
           Your reference
         </span>
-        <span className="mt-1 font-mono text-lg font-bold tracking-wider text-navy-900">{reference}</span>
+        <span className="mt-1 font-mono text-lg font-bold tracking-wider text-white">{reference}</span>
       </div>
 
       <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
@@ -208,8 +208,8 @@ function SuccessPanel({
             href={n.href}
             className={
               i === 0
-                ? "inline-flex h-12 items-center justify-center rounded-full bg-navy-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
-                : "inline-flex h-12 items-center justify-center rounded-full border border-navy-900/20 px-6 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900/60"
+                ? "inline-flex h-12 items-center justify-center rounded-full bg-azure-500 px-6 text-sm font-semibold text-white transition-colors hover:bg-azure-400"
+                : "inline-flex h-12 items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:border-white/60"
             }
           >
             {n.label}

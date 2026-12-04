@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -38,6 +39,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, LT_ESCAPE) }}
       />
       <SmoothScroll />
+      <ScrollProgress />
       <Navbar />
       <main id="main" className="flex-1">
         {children}

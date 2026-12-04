@@ -13,6 +13,7 @@ export default function RegisterPage() {
   return (
     <>
       <PageHero
+        scene="wave"
         crumb="Student Registration"
         eyebrow="Student Registration"
         title={

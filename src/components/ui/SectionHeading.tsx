@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 export function Eyebrow({
   children,
-  tone = "dark",
+  tone = "light",
   className,
 }: {
   children: ReactNode;
@@ -39,7 +39,7 @@ export function SectionHeading({
   eyebrow,
   title,
   intro,
-  tone = "dark",
+  tone = "light",
   align = "left",
   className,
 }: {

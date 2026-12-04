@@ -17,6 +17,7 @@ export default function InternshipsPage() {
   return (
     <>
       <PageHero
+        scene="constellation"
         crumb="Internship Opportunities"
         eyebrow="Internship Opportunities"
         title={
@@ -42,11 +43,11 @@ export default function InternshipsPage() {
         </dl>
       </PageHero>
 
-      <section className="bg-silver-50 py-16 sm:py-24">
+      <section className="bg-navy-950 py-16 sm:py-24">
         <div className="container-luxe">
-          <Reveal className="mb-10 flex items-start gap-4 rounded-2xl border border-navy-100 bg-navy-50/60 p-5 sm:p-6">
-            <Info className="mt-0.5 size-5 shrink-0 text-navy-700" aria-hidden="true" />
-            <p className="text-sm leading-relaxed text-navy-800">
+          <Reveal className="mb-10 flex items-start gap-4 rounded-2xl border border-azure-400/20 bg-azure-500/10 p-5 sm:p-6">
+            <Info className="mt-0.5 size-5 shrink-0 text-azure-200" aria-hidden="true" />
+            <p className="text-sm leading-relaxed text-silver-200">
               These are the areas we place students in. Specific openings depend on our industry
               partners&apos; requirements at the time — register your interest and our team will
               reach out when a suitable opportunity is available.

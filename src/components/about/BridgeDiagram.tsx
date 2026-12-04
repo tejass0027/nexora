@@ -57,8 +57,8 @@ export function BridgeDiagram() {
         className="absolute left-1/2 top-1/2 grid size-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-b from-white to-silver-200 shadow-[0_0_0_10px_rgb(255_255_255/0.05),0_30px_60px_-20px_rgb(0_0_0/0.8)] sm:size-36"
       >
         <div className="text-center">
-          <p className="text-[0.7rem] font-extrabold tracking-[0.3em] text-navy-900 sm:text-sm">NEXORA</p>
-          <p className="mt-1 text-[0.5rem] font-bold uppercase tracking-[0.3em] text-silver-600 sm:text-[0.6rem]">
+          <p className="text-[0.7rem] font-extrabold tracking-[0.3em] text-white sm:text-sm">NEXORA</p>
+          <p className="mt-1 text-[0.5rem] font-bold uppercase tracking-[0.3em] text-silver-400 sm:text-[0.6rem]">
             Skilltech
           </p>
         </div>
@@ -75,7 +75,7 @@ export function BridgeDiagram() {
           className="absolute -translate-x-1/2 -translate-y-1/2"
         >
           <div className="flex flex-col items-center text-center">
-            <span className="grid size-14 place-items-center rounded-2xl border border-white/15 bg-navy-900 shadow-[0_0_0_6px_var(--color-navy-950)] sm:size-16">
+            <span className="grid size-14 place-items-center rounded-2xl border border-white/15 bg-azure-500 shadow-[0_0_0_6px_var(--color-navy-950)] sm:size-16">
               <Icon className="size-6 text-silver-200" strokeWidth={1.6} />
             </span>
             <span className="mt-3 font-display text-lg text-white sm:text-2xl">{label}</span>

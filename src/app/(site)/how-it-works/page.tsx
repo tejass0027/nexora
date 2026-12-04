@@ -20,6 +20,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHero
+        scene="helix"
         crumb="How It Works"
         eyebrow="How It Works"
         title={
@@ -35,7 +36,7 @@ export default function HowItWorksPage() {
             <li key={s.title} className="flex items-center gap-3">
               <span>{s.title}</span>
               {i < processSteps.length - 1 && (
-                <span aria-hidden="true" className="text-silver-600">
+                <span aria-hidden="true" className="text-silver-400">
                   →
                 </span>
               )}
@@ -45,7 +46,7 @@ export default function HowItWorksPage() {
       </PageHero>
 
       {/* Student journey */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-abyss py-24 sm:py-32">
         <div className="container-luxe grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
@@ -53,7 +54,7 @@ export default function HowItWorksPage() {
                 eyebrow="The Student Journey"
                 title={
                   <>
-                    Six steps. <span className="text-navy-gradient">Fully guided.</span>
+                    Six steps. <span className="text-silver">Fully guided.</span>
                   </>
                 }
                 intro="At every stage you know what to do — and what we're doing for you."
@@ -93,14 +94,14 @@ export default function HowItWorksPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-abyss py-24 sm:py-32">
         <div className="container-luxe grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading
               eyebrow="FAQ"
               title={
                 <>
-                  Questions, <span className="text-navy-gradient">answered.</span>
+                  Questions, <span className="text-silver">answered.</span>
                 </>
               }
               intro={
@@ -108,7 +109,7 @@ export default function HowItWorksPage() {
                   Can&apos;t find what you&apos;re looking for? Write to us at{" "}
                   <a
                     href={`mailto:${site.contact.email}`}
-                    className="font-semibold text-navy-800 underline decoration-silver-300 underline-offset-4 hover:decoration-navy-800"
+                    className="font-semibold text-silver-200 underline decoration-white/30 underline-offset-4 hover:decoration-azure-300"
                   >
                     {site.contact.email}
                   </a>
