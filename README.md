@@ -28,4 +28,4 @@ The site includes a private, password-protected admin area where the team can:
 
 ## Status
 
-All six planned build phases are finished, and the website is live.
+All six planned build phases are finished. The site is not publicly hosted at the moment.
